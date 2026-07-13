@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+/*
+  Touch-only variant. Desktop activation is mouse in / mouse out only: a click
+  must never leave an element stuck in its hover state. Persistent tap states
+  belong to touch devices, where there is no hover to fall back on.
+*/
+@custom-variant touch (@media (hover: none));
+
+/*
+  Light and dark are two readings of the same portfolio, not inverse palettes.
+  Ink with saffron gives the work a nocturnal, digital presence; ivory with ruby
+  turns the same structure into something editorial and tactile. Periwinkle
+  remains the connective color so the change feels like a new atmosphere, not
+  a different identity.
+*/
+:root,
+[data-theme='dark'] {
+  --bg: #04000f;
+  --text: #f5f9e9;
+  --text-soft: rgba(245, 249, 233, 0.68);
+  --text-faint: rgba(245, 249, 233, 0.4);
+  --accent: #eac435;
+  --detail: #9381ff;
+  --detail-text: #9381ff;
+  --hairline: rgba(245, 249, 233, 0.12);
+}
+
+[data-theme='light'] {
+  --bg: #f7f2e6;
+  --text: #17101c;
+  --text-soft: rgba(23, 16, 28, 0.86);
+  --text-faint: rgba(23, 16, 28, 0.68);
+  --accent: #a71d31;
+  --detail: #9381ff;
+  --detail-text: #6a5fc7;
+  --hairline: rgba(23, 16, 28, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Texture belongs only to the editorial reading, where it adds material without competing with copy. */
+[data-theme='light'] body {
+  background-image:
+    radial-gradient(rgba(23, 16, 28, 0.025) 0.5px, transparent 0.65px),
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.55), transparent 48%);
+  background-size: 10px 10px, auto;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* The new atmosphere expands from its cause, so the transition feels intentional rather than global. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Motion establishes reading order, then gets out of the way. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  opacity: 0;
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.draw {
+  transform-origin: left;
+  animation: draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* The page opens and closes with the same periwinkle shape, turning the color into a quiet connective thread. */
+.periwinkle-glow {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--detail) 22%, transparent) 0%,
+    transparent 68%
+  );
+}
+/* In light mode the anchor becomes printed ink, preserving its role while changing its material. */
+[data-theme='light'] .periwinkle-glow {
+  display: block;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme='light'] .periwinkle-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--accent) 22%, transparent) 0.65px,
+    transparent 0.85px
+  );
+  background-size: 10px 10px;
+  mask-image: radial-gradient(ellipse 54% 48% at 47% 48%, black 0 18%, rgba(0, 0, 0, 0.4) 51%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 54% 48% at 47% 48%, black 0 18%, rgba(0, 0, 0, 0.4) 51%, transparent 78%);
+  transform: scale(1.08) perspective(48rem) rotateX(5deg) rotateY(-4deg);
+  transform-origin: 50% 50%;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.tw-cursor {
+  display: inline-block;
+  margin-left: 0.04em;
+  font-weight: 300;
+  color: var(--detail);
+  animation: blink 1.05s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-cursor {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.link-quiet {
+  position: relative;
+}
+.link-quiet::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: var(--underline, var(--detail));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .link-quiet:hover::after {
+    transform: scaleX(1);
+  }
+}
+@media (hover: none) {
+  .link-quiet:focus::after,
+  .link-quiet:active::after {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-quiet::after {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .draw {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
