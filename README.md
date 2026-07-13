@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# Jonathan Ferreira
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio for Jonathan Ferreira, a product-minded software developer who designs and builds thoughtful tools for complex work.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
 
-## React Compiler
+## Project structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/
+  components/     Page sections and case study components
+  assets/         Portfolio imagery
+public/
+  resume.pdf      Downloadable resume
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Deployment
+
+The production build is generated in `dist/` with `npm run build`.
+
+This repository is intended to publish through GitHub Pages at [jonathanfcon.github.io](https://jonathanfcon.github.io). The project uses hash-based routing, so the Kallamo case study remains reachable on a hard refresh without server-side routing configuration.
+
+## Links
+
+- [Portfolio](https://jonathanfcon.github.io)
+- [Kallamo](https://kallamo.github.io)
+- [GitHub](https://github.com/Jonathanfcon)
