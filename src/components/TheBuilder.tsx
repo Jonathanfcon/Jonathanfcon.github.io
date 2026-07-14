@@ -20,6 +20,7 @@ const groups: { label: string; tools: Tool[] }[] = [
       { name: 'JavaScript', since: 2020, brand: '#F7DF1E' },
       { name: 'TypeScript', since: 2023, brand: '#3178C6' },
       { name: 'React', since: 2021, brand: '#61DAFB' },
+      { name: 'Next.js', since: 2022, brand: '#FFFFFF' },
       { name: 'Tailwind', since: 2022, brand: '#38BDF8' },
     ],
   },
@@ -77,9 +78,9 @@ export function TheBuilder() {
         style={{ borderTop: '1px solid var(--hairline)', paddingTop: '2.5rem' }}
       >
         {groups.map((group) => (
-          <div key={group.label}>
+          <div key={group.label} className="flex flex-col items-center sm:items-start">
             <p
-              className="text-xs tracking-[0.18em] uppercase"
+              className="text-center text-xs tracking-[0.18em] uppercase sm:text-left"
               style={{ color: 'var(--text-faint)' }}
             >
               {group.label}
